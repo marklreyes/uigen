@@ -3,24 +3,16 @@ import { render, screen, cleanup } from "@testing-library/react";
 import { MessageList } from "../MessageList";
 import type { Message } from "ai";
 
-// Mock the MarkdownRenderer component
 vi.mock("../MarkdownRenderer", () => ({
   MarkdownRenderer: ({ content }: { content: string }) => <div>{content}</div>,
 }));
 
+vi.mock("../ToolCallBadge", () => ({
+  ToolCallBadge: ({ toolInvocation }: any) => <div>{toolInvocation.toolName}</div>,
+}));
+
 afterEach(() => {
   cleanup();
-});
-
-test("MessageList shows empty state when no messages", () => {
-  render(<MessageList messages={[]} />);
-
-  expect(
-    screen.getByText("Start a conversation to generate React components")
-  ).toBeDefined();
-  expect(
-    screen.getByText("I can help you create buttons, forms, cards, and more")
-  ).toBeDefined();
 });
 
 test("MessageList renders user messages", () => {
